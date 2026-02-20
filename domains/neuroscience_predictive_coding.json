@@ -1,0 +1,358 @@
+{
+  "domain": {
+    "id": "neuroscience_predictive_coding",
+    "name": "Predictive Coding in Neuroscience",
+    "description": "Evaluates predictive coding mechanisms in neuroscience studies by scoring evidence for suppression, feedforward propagation, and ubiquitousness across local and global oddball paradigms."
+  },
+  "contexts": [
+    {
+      "id": "LO",
+      "name": "Local Oddball",
+      "column_prefix": "Local_Oddball",
+      "description": "Short-term sensory deviance (e.g., immediate deviance, change from immediate repetition, physical salience)."
+    },
+    {
+      "id": "GO",
+      "name": "Global Oddball",
+      "column_prefix": "Global_Oddball",
+      "description": "Long-term/Sequence deviance (e.g., pattern violation 'aaaa' vs 'aaab', deviation from expectation). GO explicitly controls for short-term adaptation."
+    }
+  ],
+  "theory_groups": [
+    {
+      "id": "H1",
+      "name": "Suppression",
+      "full_label": "H1 (Suppression)",
+      "description": "How the brain minimizes surprise locally. Prediction inhibits; prediction-error disinhibits."
+    },
+    {
+      "id": "H2",
+      "name": "Propagation",
+      "full_label": "H2 (Propagation)",
+      "description": "How the brain calculates and sends error signals feedforward. Prediction-error happens earlier in lower-order areas, later in higher-order areas."
+    },
+    {
+      "id": "H3",
+      "name": "Ubiquitousness",
+      "full_label": "H3 (Ubiquitousness)",
+      "description": "Universality/conservation of the mechanism across scales, areas, species, and modalities."
+    }
+  ],
+  "study_types": [
+    {"id": "empirical", "label": "Empirical", "color": "#27ae60", "symbol": "circle"},
+    {"id": "theoretical", "label": "Theoretical", "color": "#9b59b6", "symbol": "x"},
+    {"id": "computational", "label": "Computational", "color": "#2980b9", "symbol": "diamond"},
+    {"id": "our_data", "label": "Our data", "color": "#c0392b", "symbol": "square"}
+  ],
+  "scoring": {
+    "scale_min": -1.0,
+    "scale_max": 1.0,
+    "scale_descriptions": [
+      {"+1.0": "Strong evidence SUPPORTS factor"},
+      {"+0.6": "Moderate evidence SUPPORTS factor"},
+      {"+0.2": "Weak evidence SUPPORTS factor"},
+      {"0.0": "No evidence or Neutral result"},
+      {"-0.2": "Weak evidence AGAINST factor"},
+      {"-0.6": "Moderate evidence AGAINST factor"},
+      {"-1.0": "Strong evidence AGAINST factor"},
+      {"np.nan": "Factor NOT mentioned or cannot be evaluated"}
+    ],
+    "granularity_note": "Use intermediate floats (e.g., 0.8, -0.3) for precision."
+  },
+  "prompts": {
+    "role": "<role>\nAssume that as a scientist, your task is to evaluate {domain_name} mechanisms in studies. Your task is to analyze the provided `study_text` and quantify specific factors based on the provided `glossary_definitions`. Glossary that is provided also has definitions and relationships between terms.\nConsider that prompt-length might exceed the token limit.\nWe split the prompt into chunks, in that case please wait for the other chunks before starting the analysis.\n</role>",
+    "logic": "<definitions>\n1. **Contexts**:\n{context_definitions}\n   - *Note*: If the study does not distinguish, apply findings to both, but prioritize explicit distinctions.\n\n2. **Scoring Scale ({scale_min} to {scale_max})**:\n{scoring_scale}\n   - *Granularity*: Use intermediate floats (e.g., 0.8, -0.3) for precision.\n\n3. **Glossary Definitions**:\n{full_glossary_definitions}\n</definitions>\n\n<instructions>\n1. **Metadata Extraction**:\n   - Identify `first_author` (Last Name) and `publication_year`.\n   - Infer `study_type` from the configured study types.\n\n2. **Factor Analysis**:\n   - For **EVERY** factor in the Glossary, search the text for direct evidence or strong implications.\n   - Evaluate the factor separately for each context.\n   - Assign a score based on the Scoring Scale.\n\n3. **Reasoning**:\n   - Generate a `reasoning_log_text` that cites specific sections/figures to justify non np.nan scores.\n   - Explain why a factor was marked `np.nan` if it was expected but missing.\n   - Explain why a factor was marked `0.0`.\n   - Explain what is the reason or evidence that leads to a non-zero score.\n</instructions>",
+    "constraints": "<constraints>\n1. **Strict Independence**: Evaluate each context ({context_ids_csv}) independently. A study may support a factor in one context but reject it in another.\n2. **No Hallucination**: If evidence is ambiguous, prefer `np.nan` over '0.0'. Do not guess.\n3. **Format Compliance**: Output MUST be valid, executable Python code. Do not include markdown blocks (```python) or conversational text.\n4. **Glossary Adherence**: You must output keys exactly as they appear in the provided Glossary.\n</constraints>",
+    "task_template": "<task>\nAnalyze the study below and output the required Python variables.\n\nInput Text:\n{study_text}\n\nGlossary Keys to Score:\n{glossary_keys}\n\n**REQUIRED OUTPUT FORMAT**:\n{context_eval_blocks}\nfirst_author = \"Name\"\npublication_year = \"YYYY\"\nstudy_type = \"Empirical\"\nreasoning_log_text = \"\"\"\"\"\"\n</task>"
+  },
+  "glossary": {
+    "Subtractive Inhibition (SST)": {
+      "id": 1,
+      "def": "Linear SUPPRESSION of input via somatic inhibition (Somatostatin-mediated).",
+      "rel": [["Prediction", "Input", "subtracts", "Inhibition"]],
+      "tag": "Quantitative",
+      "modes": ["LO", "GO"],
+      "theory_group": "H1"
+    },
+    "Divisive Inhibition (PV)": {
+      "id": 2,
+      "def": "Multiplicative gain reduction (Parvalbumin-mediated).",
+      "rel": [["Context", "Gain", "divides", "Inhibition"]],
+      "tag": "Quantitative",
+      "modes": ["LO", "GO"],
+      "theory_group": "H1"
+    },
+    "Inhibition (GABA)": {
+      "id": 3,
+      "def": "Chloride-mediated inhibition for SUPPRESSION of prediction.",
+      "rel": [["Prediction", "Onset", "gates", "Inhibition"]],
+      "tag": "Quantitative",
+      "modes": ["LO", "GO"],
+      "theory_group": "H1"
+    },
+    "Habituation to Sequence": {
+      "id": 4,
+      "def": "Habituation SUPRESSES local oddball response relative to a novel local oddball",
+      "rel": [["Habituation", "Suppress", "Decrease", "LocalOddball", "Sequence"]],
+      "tag": "Quantitative",
+      "modes": ["LO"],
+      "theory_group": "H1"
+    },
+    "Synaptic Depression (Adaptation)": {
+      "id": 5,
+      "def": "Passive fatigue of synaptic efficacy due to repetition of stimulus",
+      "rel": [["Repetition", "Activity", "depletes", "Adaptation", "Neuronal", "Fatigue"]],
+      "tag": "Quantitative",
+      "modes": ["LO"],
+      "theory_group": "H1"
+    },
+    "Activity SUPPRESSION": {
+      "id": 6,
+      "def": "Reduction in firing rates for expected (predictable) stimuli.",
+      "rel": [["Prediction", "Rate", "dampens", "Inhibition", "Reduction"]],
+      "tag": "Quantitative",
+      "modes": ["LO", "GO"],
+      "theory_group": "H1"
+    },
+    "Selective sharpening": {
+      "id": 7,
+      "def": "Selective sharpening of signal with suppressing noise (Signal-to-Noise increases when more predictable).",
+      "rel": [["Prediction", "Selectivity", "sharpens", "Attention", "Inhibition"]],
+      "tag": "Quantitative",
+      "modes": ["LO", "GO"],
+      "theory_group": "H1"
+    },
+    "Alpha/Beta Mediated SUPPRESSION": {
+      "id": 8,
+      "def": "Desynchronization in low-freq bands due to prediction error",
+      "rel": [["Update", "Alpha Power", "suppresses"]],
+      "tag": "Quantitative",
+      "modes": ["LO", "GO"],
+      "theory_group": "H1"
+    },
+    "VIP-Mediated Disinhibition of Prediction-error": {
+      "id": 9,
+      "def": "VIP interneurons inhibit SST/PV, releasing Pyramidal cells from inhibition (Disinhibition due to prediction-error)",
+      "rel": [["Feedback", "Inhibition", "disinhibits", "Release"]],
+      "tag": "Qualitative",
+      "modes": ["LO", "GO"],
+      "theory_group": "H1"
+    },
+    "Precision Weighting (Gain)": {
+      "id": 10,
+      "def": "Top-down amplification of error units (Attention).",
+      "rel": [["Attention", "Error", "amplifies"]],
+      "tag": "Qualitative",
+      "modes": ["LO", "GO"],
+      "theory_group": "H1"
+    },
+    "E/I Balance Shift": {
+      "id": 11,
+      "def": "Dynamic adjustment of Excitation/Inhibition ratio (More Inhibition if predictable)",
+      "rel": [["Interneuron", "E/I Ratio", "stabilizes"]],
+      "tag": "Quantitative",
+      "modes": ["LO", "GO"],
+      "theory_group": "H1"
+    },
+    "Omission Response": {
+      "id": 12,
+      "def": "Neural response generated solely by the absence of an expected stimulus (lack of prediction-mediated SUPPRESSION)",
+      "rel": [["Absence", "Response", "triggers"]],
+      "tag": "Quantitative",
+      "modes": ["LO", "GO"],
+      "theory_group": "H1"
+    },
+    "FEEDFORWARD Deviance Detection": {
+      "id": 13,
+      "def": "Deviance signal propagation in FEEDFORWARD direction (separate from adaptation)",
+      "rel": [["Surprise", "Deviance", "Ascending", "Feedforward", "Bottom-up", "Forward"]],
+      "tag": "Quantitative",
+      "modes": ["LO", "GO"],
+      "theory_group": "H2"
+    },
+    "FEEDFORWARD AMPA": {
+      "id": 14,
+      "def": "Fast excitatory drive conveying the primary error signal, in FEEDFORWARD direction",
+      "rel": [["Mismatch", "Current", "depolarizes"]],
+      "tag": "Quantitative",
+      "modes": ["LO", "GO"],
+      "theory_group": "H2"
+    },
+    "FEEDFORWARD NMDA": {
+      "id": 15,
+      "def": "Voltage-dependent amplification (bursting) of FEEDFORWARD error signals.",
+      "rel": [["Depolarization", "Gain", "amplifies"]],
+      "tag": "Quantitative",
+      "modes": ["LO", "GO"],
+      "theory_group": "H2"
+    },
+    "FEEDFORWARD Ascending Gamma": {
+      "id": 16,
+      "def": "Synchronization of feedforward errors in Gamma band (30-90Hz).",
+      "rel": [["Feedforward", "Gamma", "synchronizes", "Bottom-up", "Error"]],
+      "tag": "Quantitative",
+      "modes": ["LO", "GO"],
+      "theory_group": "H2"
+    },
+    "Feedforward specific error": {
+      "id": 17,
+      "def": "Prediction-errors is specifically a feedforward signal",
+      "rel": [["Prediction", "Error", "Specific", "Feedforward", "Bottom-up"]],
+      "tag": "Quantitative",
+      "modes": ["LO", "GO"],
+      "theory_group": "H2"
+    },
+    "Supragranular Activity (L2/3)": {
+      "id": 18,
+      "def": "Error signaling neurons in Layer 2/3 in cortical column",
+      "rel": [["L2/3", "Superficial", "Feedforward", "Error", "Propagation", "Bottom-up"]],
+      "tag": "Quantitative",
+      "modes": ["LO", "GO"],
+      "theory_group": "H2"
+    },
+    "Granular Activity (L4)": {
+      "id": 19,
+      "def": "Prediction error first signals to neurons in Layer 4 of cortical column",
+      "rel": [["4", "Middle", "Feedforward", "Input"]],
+      "tag": "Quantitative",
+      "modes": ["LO", "GO"],
+      "theory_group": "H2"
+    },
+    "FEEDFORWARD Directed Connectivity": {
+      "id": 20,
+      "def": "Granger/Transfer Entropy showing increased Lower to Higher flow of prediction error",
+      "rel": [["Lower", "Higher", "drives", "Bottom-up", "Error", "Functional c"]],
+      "tag": "Quantitative",
+      "modes": ["LO", "GO"],
+      "theory_group": "H2"
+    },
+    "Feedforward Activation": {
+      "id": 21,
+      "def": "Feedforward activation from lower to higher order areas",
+      "rel": [["Higher", "Lower", "Feedforward", "Activity"]],
+      "tag": "Quantitative",
+      "modes": ["LO", "GO"],
+      "theory_group": "H2"
+    },
+    "Ascending Latency Shift": {
+      "id": 22,
+      "def": "Systematic delay in error onset ascending the hierarchy.",
+      "rel": [["Hierarchy", "Latency", "delays", "Ascending"]],
+      "tag": "Quantitative",
+      "modes": ["LO", "GO"],
+      "theory_group": "H2"
+    },
+    "Feedforward Error Propagation": {
+      "id": 23,
+      "def": "Error signal is feedforward",
+      "rel": [["Feedforward", "Error", "Propagation", "Bottom-up", "Ascending", "Forward"]],
+      "tag": "Qualitative",
+      "modes": ["LO", "GO"],
+      "theory_group": "H2"
+    },
+    "Ascending Cortical Hierarchy": {
+      "id": 24,
+      "def": "Presence of Prediction error in lower-order cortex and ascending to higher-order cortex",
+      "rel": [["Ascending", "Hierarchy", "Order", "Bottom-up"]],
+      "tag": "Qualitative",
+      "modes": ["LO", "GO"],
+      "theory_group": "H2"
+    },
+    "Canonical Microcircuit Consistency": {
+      "id": 25,
+      "def": "L2/3 Error and L5/6 Prediction motif repeats across areas.",
+      "rel": [["Circuit", "Architecture", "conserves", "Layer", "motif", "Canonical", "Cortex"]],
+      "tag": "Qualitative",
+      "modes": ["LO", "GO"],
+      "theory_group": "H3"
+    },
+    "Hierarchical Invariance": {
+      "id": 26,
+      "def": "Mechanism functions identically in the cortical hierarchy from V1 to PFC.",
+      "rel": [["Hierarchy", "Cortex", "Invariant", "Ubiquitous"]],
+      "tag": "Qualitative",
+      "modes": ["LO", "GO"],
+      "theory_group": "H3"
+    },
+    "Hierarchical Activity Consistency": {
+      "id": 27,
+      "def": "Prediction-error related activity is present across all of the cortical hierarchy",
+      "rel": [["Activity", "Scaling", "conserves"]],
+      "tag": "Quantitative",
+      "modes": ["LO", "GO"],
+      "theory_group": "H3"
+    },
+    "Hierarchical CSD Consistency": {
+      "id": 28,
+      "def": "Laminar cortex current Source Density profiles match across levels.",
+      "rel": [["Input Layer", "Sink", "matches"]],
+      "tag": "Quantitative",
+      "modes": ["LO", "GO"],
+      "theory_group": "H3"
+    },
+    "Hierarchical Cross-Scale Consistency": {
+      "id": 29,
+      "def": "Effects observable in both Single Units and Population LFP.",
+      "rel": [["Micro", "Macro", "aligns"]],
+      "tag": "Methodological",
+      "modes": ["LO", "GO"],
+      "theory_group": "H3"
+    },
+    "Low-Level Presence (V1)": {
+      "id": 30,
+      "def": "Mechanism is also robustly detectable in primary sensory cortex.",
+      "rel": [["V1", "Mechanism", "exhibits"]],
+      "tag": "Qualitative",
+      "modes": ["LO", "GO"],
+      "theory_group": "H3"
+    },
+    "Mid-Level Presence (V2/V4)": {
+      "id": 31,
+      "def": "Mechanism is also robustly detectable in mid-level association areas.",
+      "rel": [["V4", "Mechanism", "exhibits"]],
+      "tag": "Qualitative",
+      "modes": ["LO", "GO"],
+      "theory_group": "H3"
+    },
+    "High-Level Presence (PFC)": {
+      "id": 32,
+      "def": "Mechanism is also robustly detectable in executive/frontal areas.",
+      "rel": [["PFC", "Mechanism", "exhibits"]],
+      "tag": "Qualitative",
+      "modes": ["LO", "GO"],
+      "theory_group": "H3"
+    },
+    "Cross-modal Generality": {
+      "id": 33,
+      "def": "Mechanism is present across cortical hierarchy for sensory modalities (Visual, Auditory, Somatosensory).",
+      "rel": [["Modality", "Mechanism", "generalizes"]],
+      "tag": "Qualitative",
+      "modes": ["LO", "GO"],
+      "theory_group": "H3"
+    },
+    "Species Hierarchical Generality": {
+      "id": 34,
+      "def": "Mechanism is conserved across the cortical hierarchy of species (e.g. Mouse vs Primate).",
+      "rel": [["Species", "Mechanism", "conserves"]],
+      "tag": "Qualitative",
+      "modes": ["LO", "GO"],
+      "theory_group": "H3"
+    },
+    "Temporal Stability (Hierarchical)": {
+      "id": 35,
+      "def": "Effect is stable over long recording sessions across the cortical hierarchy (not transient).",
+      "rel": [["Time", "Effect", "persists"]],
+      "tag": "Quantitative",
+      "modes": ["LO", "GO"],
+      "theory_group": "H3"
+    },
+    "Hierarchical Order": {
+      "id": 36,
+      "def": "Effect is not driven solely in one hierarchical pole.",
+      "rel": [["Pole", "Effect", "decouples"]],
+      "tag": "Qualitative",
+      "modes": ["LO", "GO"],
+      "theory_group": "H3"
+    }
+  }
+}

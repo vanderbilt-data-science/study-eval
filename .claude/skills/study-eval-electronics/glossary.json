@@ -1,0 +1,325 @@
+{
+  "Impedance Matching": {
+    "id": 1,
+    "def": "Proper termination of transmission lines and interconnects to minimize reflections.",
+    "rel": [
+      [
+        "Impedance",
+        "Reflection",
+        "matches",
+        "Termination"
+      ]
+    ],
+    "tag": "Quantitative",
+    "modes": [
+      "HF",
+      "LF"
+    ],
+    "theory_group": "G2"
+  },
+  "Decoupling Capacitor Placement": {
+    "id": 2,
+    "def": "Strategic placement of bypass capacitors to provide local charge reservoirs and reduce PDN impedance.",
+    "rel": [
+      [
+        "Capacitor",
+        "Impedance",
+        "reduces",
+        "Noise"
+      ]
+    ],
+    "tag": "Quantitative",
+    "modes": [
+      "HF",
+      "LF",
+      "DC"
+    ],
+    "theory_group": "G1"
+  },
+  "Power Plane Resonance": {
+    "id": 3,
+    "def": "Resonant modes in power/ground plane pairs that create impedance peaks at specific frequencies.",
+    "rel": [
+      [
+        "Plane",
+        "Resonance",
+        "amplifies",
+        "Noise"
+      ]
+    ],
+    "tag": "Quantitative",
+    "modes": [
+      "HF"
+    ],
+    "theory_group": "G1"
+  },
+  "Voltage Regulation Accuracy": {
+    "id": 4,
+    "def": "Ability of the voltage regulator to maintain output within specified tolerance under load variations.",
+    "rel": [
+      [
+        "Regulator",
+        "Tolerance",
+        "maintains",
+        "Voltage"
+      ]
+    ],
+    "tag": "Quantitative",
+    "modes": [
+      "LF",
+      "DC"
+    ],
+    "theory_group": "G1"
+  },
+  "Thermal Impedance": {
+    "id": 5,
+    "def": "Resistance to heat flow from junction to ambient, affecting component temperature and reliability.",
+    "rel": [
+      [
+        "Temperature",
+        "Junction",
+        "conducts",
+        "Heat"
+      ]
+    ],
+    "tag": "Quantitative",
+    "modes": [
+      "HF",
+      "LF",
+      "DC"
+    ],
+    "theory_group": "G3"
+  },
+  "Crosstalk Isolation": {
+    "id": 6,
+    "def": "Electromagnetic coupling between adjacent signal traces causing unwanted noise injection.",
+    "rel": [
+      [
+        "Coupling",
+        "Signal",
+        "isolates",
+        "Noise"
+      ]
+    ],
+    "tag": "Quantitative",
+    "modes": [
+      "HF",
+      "LF"
+    ],
+    "theory_group": "G2"
+  },
+  "Eye Diagram Quality": {
+    "id": 7,
+    "def": "Openness of the eye diagram indicating signal integrity margin for digital signals.",
+    "rel": [
+      [
+        "Eye",
+        "Margin",
+        "indicates",
+        "Integrity"
+      ]
+    ],
+    "tag": "Quantitative",
+    "modes": [
+      "HF"
+    ],
+    "theory_group": "G2"
+  },
+  "Jitter Performance": {
+    "id": 8,
+    "def": "Timing uncertainty in signal transitions affecting synchronization and data recovery.",
+    "rel": [
+      [
+        "Timing",
+        "Uncertainty",
+        "degrades",
+        "Clock"
+      ]
+    ],
+    "tag": "Quantitative",
+    "modes": [
+      "HF"
+    ],
+    "theory_group": "G2"
+  },
+  "EMI Compliance": {
+    "id": 9,
+    "def": "Electromagnetic interference emissions within regulatory limits (FCC, CISPR).",
+    "rel": [
+      [
+        "Emission",
+        "Regulation",
+        "complies",
+        "Shielding"
+      ]
+    ],
+    "tag": "Quantitative",
+    "modes": [
+      "HF"
+    ],
+    "theory_group": "G2"
+  },
+  "Power Efficiency": {
+    "id": 10,
+    "def": "Ratio of useful output power to total input power across operating conditions.",
+    "rel": [
+      [
+        "Efficiency",
+        "Loss",
+        "minimizes",
+        "Power"
+      ]
+    ],
+    "tag": "Quantitative",
+    "modes": [
+      "HF",
+      "LF",
+      "DC"
+    ],
+    "theory_group": "G1"
+  },
+  "Load Transient Response": {
+    "id": 11,
+    "def": "Speed and accuracy of voltage recovery after sudden load current changes.",
+    "rel": [
+      [
+        "Transient",
+        "Recovery",
+        "responds",
+        "Load"
+      ]
+    ],
+    "tag": "Quantitative",
+    "modes": [
+      "HF",
+      "LF"
+    ],
+    "theory_group": "G1"
+  },
+  "MTBF Estimation": {
+    "id": 12,
+    "def": "Mean Time Between Failures based on component stress analysis and derating.",
+    "rel": [
+      [
+        "Failure",
+        "Time",
+        "predicts",
+        "Reliability"
+      ]
+    ],
+    "tag": "Quantitative",
+    "modes": [
+      "HF",
+      "LF",
+      "DC"
+    ],
+    "theory_group": "G3"
+  },
+  "Electromigration Risk": {
+    "id": 13,
+    "def": "Current density-driven metal atom displacement in interconnects causing open circuits.",
+    "rel": [
+      [
+        "Current",
+        "Density",
+        "displaces",
+        "Metal"
+      ]
+    ],
+    "tag": "Quantitative",
+    "modes": [
+      "DC"
+    ],
+    "theory_group": "G3"
+  },
+  "Thermal Cycling Resistance": {
+    "id": 14,
+    "def": "Ability to withstand repeated temperature excursions without solder joint or package failure.",
+    "rel": [
+      [
+        "Temperature",
+        "Cycle",
+        "stresses",
+        "Solder"
+      ]
+    ],
+    "tag": "Quantitative",
+    "modes": [
+      "HF",
+      "LF",
+      "DC"
+    ],
+    "theory_group": "G3"
+  },
+  "ESD Protection Adequacy": {
+    "id": 15,
+    "def": "Effectiveness of electrostatic discharge protection circuits in preventing damage.",
+    "rel": [
+      [
+        "Discharge",
+        "Protection",
+        "prevents",
+        "Damage"
+      ]
+    ],
+    "tag": "Qualitative",
+    "modes": [
+      "HF",
+      "LF",
+      "DC"
+    ],
+    "theory_group": "G3"
+  },
+  "Supply Sequencing": {
+    "id": 16,
+    "def": "Correct ordering of power supply enable/disable to prevent latch-up or damage.",
+    "rel": [
+      [
+        "Sequence",
+        "Supply",
+        "orders",
+        "Enable"
+      ]
+    ],
+    "tag": "Qualitative",
+    "modes": [
+      "DC"
+    ],
+    "theory_group": "G1"
+  },
+  "Ground Bounce": {
+    "id": 17,
+    "def": "Transient voltage fluctuations on ground planes due to simultaneous switching noise.",
+    "rel": [
+      [
+        "Switching",
+        "Ground",
+        "bounces",
+        "Noise"
+      ]
+    ],
+    "tag": "Quantitative",
+    "modes": [
+      "HF"
+    ],
+    "theory_group": "G2"
+  },
+  "Noise Figure": {
+    "id": 18,
+    "def": "Degradation of signal-to-noise ratio through the circuit or system.",
+    "rel": [
+      [
+        "SNR",
+        "Noise",
+        "degrades",
+        "Signal"
+      ]
+    ],
+    "tag": "Quantitative",
+    "modes": [
+      "HF",
+      "LF"
+    ],
+    "theory_group": "G2"
+  }
+}

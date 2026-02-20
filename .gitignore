@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# Environment
+.env
+.venv/
+env/
+venv/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Claude Code (keep skills, ignore transient state)
+.claude/settings.local.json
+
+# Data artifacts (large files, user-specific)
+reasoning_log/
+*.html
+*_export.csv
+table_data.csv
+glossary_data.json
+metadata_data.json
+
+# PDF papers (too large for repo)
+papers/
+*.pdf
